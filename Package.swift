@@ -18,6 +18,10 @@ let package = Package(
             name: "Replay",
             targets: ["Replay"]
         ),
+        .library(
+            name: "ReplayTesting",
+            targets: ["ReplayTesting"]
+        ),
         .plugin(
             name: "ReplayPlugin",
             targets: ["ReplayPlugin"]
@@ -41,6 +45,12 @@ let package = Package(
                 )
             ]
         ),
+        // Swift Testing traits live in their own target,
+        // so that apps can link `Replay` without linking a test framework.
+        .target(
+            name: "ReplayTesting",
+            dependencies: ["Replay"]
+        ),
         .executableTarget(
             name: "ReplayCLI",
             dependencies: [
@@ -63,11 +73,11 @@ let package = Package(
         ),
         .testTarget(
             name: "ReplayTests",
-            dependencies: ["Replay"]
+            dependencies: ["Replay", "ReplayTesting"]
         ),
         .testTarget(
             name: "IntegrationTests",
-            dependencies: ["Replay"],
+            dependencies: ["Replay", "ReplayTesting"],
             resources: [
                 .copy("Replays")
             ]

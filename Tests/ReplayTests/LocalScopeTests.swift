@@ -6,6 +6,7 @@ import Foundation
 import Testing
 
 @testable import Replay
+@testable import ReplayTesting
 
 // URLProtocol works differently on Linux; these tests rely on Apple-specific behavior
 #if !canImport(FoundationNetworking)
