@@ -19,8 +19,8 @@ struct ArchiveResolutionTests {
     @Test("Playback prefers an archive next to the test source over a bundle root")
     func playbackPrefersSourceTreeOverBundle() async throws {
         let test = try #require(Test.current)
-        let isolation = PlaybackIsolationTrait(replaysFrom: Bundle(for: TestBundleToken.self))
-        let trait = ReplayTrait("source_relative")
+        let isolation = ReplayTesting.PlaybackIsolationTrait(replaysFrom: Bundle(for: TestBundleToken.self))
+        let trait = ReplayTesting.ReplayTrait("source_relative")
 
         // Throws `archiveMissing` if resolution lands in the bundle,
         // which has no `Replays/source_relative.har`.
@@ -34,8 +34,8 @@ struct ArchiveResolutionTests {
         let test = try #require(Test.current)
         let bundleRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
-        let isolation = PlaybackIsolationTrait(root: .bundle(bundleRoot))
-        let trait = ReplayTrait("recorded_next_to_source")
+        let isolation = ReplayTesting.PlaybackIsolationTrait(root: .bundle(bundleRoot))
+        let trait = ReplayTesting.ReplayTrait("recorded_next_to_source")
 
         try await isolation.provideScope(for: test, testCase: nil) {
             let url = try await trait.resolveArchiveURL(name: "recorded_next_to_source", test: test, recordMode: .once)
@@ -49,8 +49,8 @@ struct ArchiveResolutionTests {
         let test = try #require(Test.current)
         let bundleRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
-        let isolation = PlaybackIsolationTrait(root: .bundle(bundleRoot))
-        let trait = ReplayTrait("not_in_source_tree")
+        let isolation = ReplayTesting.PlaybackIsolationTrait(root: .bundle(bundleRoot))
+        let trait = ReplayTesting.ReplayTrait("not_in_source_tree")
 
         try await isolation.provideScope(for: test, testCase: nil) {
             let url = try await trait.resolveArchiveURL(name: "not_in_source_tree", test: test, recordMode: .none)
@@ -63,8 +63,8 @@ struct ArchiveResolutionTests {
         let test = try #require(Test.current)
         let explicitRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
-        let isolation = PlaybackIsolationTrait(replaysRootURL: explicitRoot)
-        let trait = ReplayTrait("source_relative")
+        let isolation = ReplayTesting.PlaybackIsolationTrait(replaysRootURL: explicitRoot)
+        let trait = ReplayTesting.ReplayTrait("source_relative")
 
         try await isolation.provideScope(for: test, testCase: nil) {
             for recordMode in Replay.RecordMode.allCases {
@@ -79,8 +79,8 @@ struct ArchiveResolutionTests {
         let test = try #require(Test.current)
         let traitRoot = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
-        let isolation = PlaybackIsolationTrait(replaysRootURL: sourceReplaysURL)
-        let trait = ReplayTrait("source_relative", rootURL: traitRoot)
+        let isolation = ReplayTesting.PlaybackIsolationTrait(replaysRootURL: sourceReplaysURL)
+        let trait = ReplayTesting.ReplayTrait("source_relative", rootURL: traitRoot)
 
         try await isolation.provideScope(for: test, testCase: nil) {
             let url = try await trait.resolveArchiveURL(name: "source_relative", test: test, recordMode: .once)

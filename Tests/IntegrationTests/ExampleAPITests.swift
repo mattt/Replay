@@ -185,7 +185,7 @@ struct ExampleAPITests {
             }
         }
 
-        let trait = ReplayTrait("this_archive_does_not_exist")
+        let trait = ReplayTesting.ReplayTrait("this_archive_does_not_exist")
 
         do {
             try await trait.provideScope(

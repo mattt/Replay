@@ -13,7 +13,8 @@ struct ReplayTraitTests {
 
     @Test("Custom matchers and test scope do not require explicit filters")
     func defaultsFiltersForTestScope() async throws {
-        let trait: ReplayTrait = .replay("missing_default_filters_fixture", matching: [.method, .path], scope: .test)
+        let trait: ReplayTesting.ReplayTrait = .replay(
+            "missing_default_filters_fixture", matching: [.method, .path], scope: .test)
 
         await #expect(throws: ReplayError.self) {
             try await trait.provideScope(for: Test.current!, testCase: nil, performing: {})
@@ -22,7 +23,7 @@ struct ReplayTraitTests {
 
     @Test("Trait throws archiveMissing when archive doesn't exist")
     func archiveMissingError() async throws {
-        let trait = ReplayTrait("nonexistent_archive", directory: NSTemporaryDirectory())
+        let trait = ReplayTesting.ReplayTrait("nonexistent_archive", directory: NSTemporaryDirectory())
 
         await #expect(throws: ReplayError.self) {
             try await trait.provideScope(
@@ -209,7 +210,7 @@ struct ReplayTraitTests {
             """
         try harContent.write(to: archiveURL, atomically: true, encoding: .utf8)
 
-        let trait = ReplayTrait(archiveName, directory: tempDir.path, rootURL: tempDir)
+        let trait = ReplayTesting.ReplayTrait(archiveName, directory: tempDir.path, rootURL: tempDir)
 
         // Should not throw since archive exists
         try await trait.provideScope(
@@ -247,7 +248,7 @@ struct ReplayTraitTests {
         try harContent.write(to: archiveURL, atomically: true, encoding: .utf8)
 
         // Test with .har suffix - should find the same file
-        let trait = ReplayTrait("\(archiveName).har", directory: tempDir.path, rootURL: tempDir)
+        let trait = ReplayTesting.ReplayTrait("\(archiveName).har", directory: tempDir.path, rootURL: tempDir)
 
         // Should not throw since archive exists (normalized name matches)
         try await trait.provideScope(
@@ -267,8 +268,8 @@ struct ReplayTraitTests {
         }
 
         let archiveName = "normalization_test"
-        let traitWithoutSuffix = ReplayTrait(archiveName, directory: tempDir.path, rootURL: tempDir)
-        let traitWithSuffix = ReplayTrait("\(archiveName).har", directory: tempDir.path, rootURL: tempDir)
+        let traitWithoutSuffix = ReplayTesting.ReplayTrait(archiveName, directory: tempDir.path, rootURL: tempDir)
+        let traitWithSuffix = ReplayTesting.ReplayTrait("\(archiveName).har", directory: tempDir.path, rootURL: tempDir)
 
         // Both should throw archiveMissing with the same path
         do {

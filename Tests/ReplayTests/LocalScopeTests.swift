@@ -19,7 +19,7 @@ import Testing
 
             let url = URL(string: "https://example.com/value")!
 
-            let traitA = ReplayTrait(
+            let traitA = ReplayTesting.ReplayTrait(
                 nil,
                 matchers: .default,
                 directory: "Replays",
@@ -27,7 +27,7 @@ import Testing
                 scope: .test
             )
 
-            let traitB = ReplayTrait(
+            let traitB = ReplayTesting.ReplayTrait(
                 nil,
                 matchers: .default,
                 directory: "Replays",
