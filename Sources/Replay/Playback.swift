@@ -140,9 +140,9 @@ public struct PlaybackConfiguration: Sendable {
     }
 }
 
-enum ReplayContext {
+package enum ReplayContext {
     @TaskLocal
-    static var playbackStore: PlaybackStore?
+    package static var playbackStore: PlaybackStore?
 }
 
 enum ReplayProtocolContext {
@@ -152,18 +152,18 @@ enum ReplayProtocolContext {
 /// A tiny registry used to route requests to an isolated `PlaybackStore` when using `.test` scope.
 ///
 /// The store identity is carried via a private HTTP header on sessions created by `Replay.session`.
-final class PlaybackStoreRegistry: @unchecked Sendable {
-    static let shared = PlaybackStoreRegistry()
+package final class PlaybackStoreRegistry: @unchecked Sendable {
+    package static let shared = PlaybackStoreRegistry()
 
     private let lock = NSLock()
     private var stores: [String: PlaybackStore] = [:]
 
-    static func key(for store: PlaybackStore) -> String {
+    package static func key(for store: PlaybackStore) -> String {
         // Stable for the lifetime of the object.
         String(UInt(bitPattern: ObjectIdentifier(store)))
     }
 
-    func register(_ store: PlaybackStore) -> String {
+    package func register(_ store: PlaybackStore) -> String {
         let key = Self.key(for: store)
         lock.lock()
         stores[key] = store
@@ -171,7 +171,7 @@ final class PlaybackStoreRegistry: @unchecked Sendable {
         return key
     }
 
-    func unregister(key: String) {
+    package func unregister(key: String) {
         lock.lock()
         stores[key] = nil
         lock.unlock()
@@ -703,6 +703,9 @@ private final class PlaybackChallengeForwarder: NSObject, URLAuthenticationChall
 public actor PlaybackStore {
     /// The shared playback store.
     public static let shared = PlaybackStore()
+
+    /// Creates an isolated store, used by test-scoped playback.
+    package init() {}
 
     /// Active streaming protocols that need to finish recording.
     private var activeStreamingProtocols: [ObjectIdentifier: (@Sendable () async -> Void)] = [:]

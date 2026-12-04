@@ -6,6 +6,7 @@ import Foundation
 import Testing
 
 @testable import Replay
+@testable import ReplayTesting
 
 @Suite("ReplayTrait Tests", .serialized, .playbackIsolated)
 struct ReplayTraitTests {

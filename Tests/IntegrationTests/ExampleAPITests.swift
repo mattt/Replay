@@ -7,6 +7,7 @@ import Foundation
 import Testing
 
 @testable import Replay
+import ReplayTesting
 
 // MARK: - Example Domain Models
 

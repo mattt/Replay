@@ -6,6 +6,7 @@ import Foundation
 import Testing
 
 @testable import Replay
+@testable import ReplayTesting
 
 // These tests touch global URLProtocol and PlaybackStore state directly.
 // `.serialized` only orders tests inside this suite;

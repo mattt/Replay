@@ -16,6 +16,7 @@ containing prerecorded HTTP responses:
 import Foundation
 import Testing
 import Replay
+import ReplayTesting
 
 struct User: Codable {
     let id: Int
@@ -96,6 +97,7 @@ Replay can also stub responses inline:
 import Foundation
 import Testing
 import Replay
+import ReplayTesting
 
 @Test(
     .replay(
@@ -135,16 +137,24 @@ dependencies: [
 ]
 ```
 
-Then add `Replay` to your **test target** dependencies:
+Then add `Replay` and `ReplayTesting` to your **test target** dependencies:
 
 ```swift
 .testTarget(
     name: "YourTests",
     dependencies: [
-        .product(name: "Replay", package: "Replay")
+        .product(name: "Replay", package: "Replay"),
+        .product(name: "ReplayTesting", package: "Replay"),
     ]
 )
 ```
+
+`ReplayTesting` provides the Swift Testing traits
+(`.replay` and `.playbackIsolated`)
+and links Swift Testing.
+`Replay` doesn't link any test framework,
+so an app target can depend on it
+without linking Swift Testing into the app.
 
 #### AsyncHTTPClient support
 
@@ -165,7 +175,7 @@ dependencies: [
 ### Xcode
 
 1. Add the package: **File → Add Packages…**
-2. Add **Replay** to your **test target**.
+2. Add **Replay** and **ReplayTesting** to your **test target**.
 
 ## Getting Started
 
@@ -224,7 +234,8 @@ In `Package.swift`, add:
 .testTarget(
     name: "YourTests",
     dependencies: [
-        .product(name: "Replay", package: "Replay")
+        .product(name: "Replay", package: "Replay"),
+        .product(name: "ReplayTesting", package: "Replay"),
     ],
     resources: [
         .copy("Replays")
@@ -239,6 +250,7 @@ to point Replay at your package bundle:
 import Foundation
 import Testing
 import Replay
+import ReplayTesting
 
 @Suite(.playbackIsolated(replaysFrom: Bundle.module))
 ```
@@ -255,6 +267,7 @@ to point Replay at your test bundle's resources:
 import Foundation
 import Testing
 import Replay
+import ReplayTesting
 
 private final class TestBundleToken {}
 
@@ -274,6 +287,7 @@ so recordings land in your project rather than in a build product.
 import Foundation
 import Testing
 import Replay
+import ReplayTesting
 
 @Suite(/* ... */)
 struct YourSuite {
@@ -585,7 +599,8 @@ let client = try await ReplayHTTPClient(
 
 ### Using Replay without Swift Testing
 
-For XCTest or manual control, use the lower-level APIs directly:
+For XCTest or manual control, use the lower-level APIs directly.
+They're part of `Replay` and don't need `ReplayTesting`:
 
 ```swift
 // Playback from a HAR file
